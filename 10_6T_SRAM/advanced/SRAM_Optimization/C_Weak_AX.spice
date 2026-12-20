@@ -1,0 +1,36 @@
+* SKY130 SRAM Transistor Sizing Optimization
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+.temp 27
+
+VSUP VDD 0 DC 1.8
+VIN IN 0 DC 0
+VBL BL 0 DC 1.8
+VWLH WLH 0 DC 0
+VWLR WLR 0 DC 1.8
+
+.subckt HALF OUT IN BL WL VDD
+
+XPU OUT IN VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 mult=1
+XPD OUT IN 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.84 nf=1 mult=1
+XAX BL WL OUT 0 sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 mult=1
+
+.ends HALF
+
+XH HOLD IN BL WLH VDD HALF
+XR READ IN BL WLR VDD HALF
+
+.control
+save all
+dc VIN 0 1.8 0.001
+
+set wr_singlescale
+set wr_vecnames
+
+wrdata C_Weak_AX_SNM.txt v(hold) v(read)
+
+quit
+.endc
+
+.end

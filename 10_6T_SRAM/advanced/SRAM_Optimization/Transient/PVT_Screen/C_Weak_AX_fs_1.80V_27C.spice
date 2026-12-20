@@ -1,0 +1,59 @@
+* SKY130 6T SRAM common transient sizing test: C_Weak_AX
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice fs
+.temp 27
+.param WPU=0.42 WPD=0.84 WAX=0.42
+
+* Six transistor core. Diffusion estimates follow the original Xschem netlist.
+XM1 Q QB 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WPD} nf=1 mult=1 ad={WPD*0.29} as={WPD*0.29} pd={2*(WPD+0.29)} ps={2*(WPD+0.29)} nrd={0.29/WPD} nrs={0.29/WPD} sa=0 sb=0 sd=0
+XM2 QB Q 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WPD} nf=1 mult=1 ad={WPD*0.29} as={WPD*0.29} pd={2*(WPD+0.29)} ps={2*(WPD+0.29)} nrd={0.29/WPD} nrs={0.29/WPD} sa=0 sb=0 sd=0
+XM3 BL WL Q 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WAX} nf=1 mult=1 ad={WAX*0.29} as={WAX*0.29} pd={2*(WAX+0.29)} ps={2*(WAX+0.29)} nrd={0.29/WAX} nrs={0.29/WAX} sa=0 sb=0 sd=0
+XM4 BLB WL QB 0 sky130_fd_pr__nfet_01v8 L=0.15 W={WAX} nf=1 mult=1 ad={WAX*0.29} as={WAX*0.29} pd={2*(WAX+0.29)} ps={2*(WAX+0.29)} nrd={0.29/WAX} nrs={0.29/WAX} sa=0 sb=0 sd=0
+XM5 Q QB VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W={WPU} nf=1 mult=1 ad={WPU*0.29} as={WPU*0.29} pd={2*(WPU+0.29)} ps={2*(WPU+0.29)} nrd={0.29/WPU} nrs={0.29/WPU} sa=0 sb=0 sd=0
+XM6 QB Q VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W={WPU} nf=1 mult=1 ad={WPU*0.29} as={WPU*0.29} pd={2*(WPU+0.29)} ps={2*(WPU+0.29)} nrd={0.29/WPU} nrs={0.29/WPU} sa=0 sb=0 sd=0
+
+VSUP VDD 0 1.8
+VPCH PCH 0 1.8
+VWL WL 0 PWL(0 0 2n 0 2.2n 1.8 7n 1.8 7.2n 0 13n 0 13.2n 1.8 15n 1.8 15.2n 0 18n 0 18.2n 1.8 23n 1.8 23.2n 0 29n 0 29.2n 1.8 31n 1.8 31.2n 0 34n 0)
+VWE WE 0 PWL(0 1.8 8n 1.8 8.2n 0 17n 0 17.2n 1.8 24n 1.8 24.2n 0 34n 0)
+VDATA DATA 0 PWL(0 1.8 16n 1.8 16.2n 0 34n 0)
+VDATAB DATAB 0 PWL(0 0 16n 0 16.2n 1.8 34n 1.8)
+VPRE PRE 0 PWL(0 0 9n 0 9.2n 1.8 11n 1.8 11.2n 0 25n 0 25.2n 1.8 27n 1.8 27.2n 0 34n 0)
+SW1 BL DATA WE 0 SWMOD
+SW2 BLB DATAB WE 0 SWMOD
+SP1 BL PCH PRE 0 SWMOD
+SP2 BLB PCH PRE 0 SWMOD
+.model SWMOD SW(RON=10 ROFF=1e12 VT=0.9 VH=0.05)
+CBL BL 0 50f
+CBLB BLB 0 50f
+.ic v(q)=0 v(qb)=1.8
+
+.control
+save all
+tran 10p 34n 0 10p
+let p_cell = -v(vdd)*i(vsup)
+let diff1 = v(bl)-v(blb)
+let diff0 = v(blb)-v(bl)
+meas tran write1_delay trig v(wl) val=0.9 rise=1 targ v(q) val=0.9 td=2n rise=1
+meas tran write0_delay trig v(wl) val=0.9 rise=3 targ v(q) val=0.9 td=18n fall=1
+meas tran read1_delay trig v(wl) val=0.9 rise=2 targ diff1 val=0.1 td=12n rise=1
+meas tran read0_delay trig v(wl) val=0.9 rise=4 targ diff0 val=0.1 td=28n rise=1
+meas tran read1_disturb max v(qb) from=13n to=15.2n
+meas tran read0_disturb max v(q) from=29n to=31.2n
+meas tran avg_cell_power avg p_cell from=2n to=34n
+meas tran standby1_power avg p_cell from=8.3n to=8.8n
+meas tran standby0_power avg p_cell from=24.3n to=24.8n
+meas tran cell_energy integ p_cell from=2n to=34n
+meas tran q_after_write1 find v(q) at=8.5n
+meas tran qb_after_write1 find v(qb) at=8.5n
+meas tran q_after_read1 find v(q) at=16n
+meas tran qb_after_read1 find v(qb) at=16n
+meas tran q_after_write0 find v(q) at=24.5n
+meas tran qb_after_write0 find v(qb) at=24.5n
+meas tran q_after_read0 find v(q) at=33n
+meas tran qb_after_read0 find v(qb) at=33n
+set wr_singlescale
+set wr_vecnames
+wrdata C_Weak_AX_fs_1.80V_27C.txt v(q) v(qb) v(bl) v(blb) v(wl) v(we) v(pre) p_cell
+quit
+.endc
+.end

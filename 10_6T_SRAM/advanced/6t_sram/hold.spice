@@ -1,0 +1,19 @@
+6T SRAM hold butterfly, SKY130 TT 1.8 V, WL low, both bitlines precharged
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+Vdd vdd 0 1.8
+Vwl wl 0 0
+Vbl bl 0 1.8
+Vbr br 0 1.8
+Vsweep q 0 0
+Xp1 q qb vdd vdd sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+Xn1 q qb 0 0 sky130_fd_pr__nfet_01v8 W=0.84 L=0.15
+Xp2 qb q vdd vdd sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+Xn2 qb q 0 0 sky130_fd_pr__nfet_01v8 W=0.84 L=0.15
+Xa1 q wl bl 0 sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+Xa2 qb wl br 0 sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+.control
+dc Vsweep 0 1.8 0.001
+wrdata hold-vtc.dat v(qb)
+quit
+.endc
+.end

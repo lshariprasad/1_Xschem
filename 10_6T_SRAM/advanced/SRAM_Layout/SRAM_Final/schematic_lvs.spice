@@ -1,0 +1,8 @@
+.subckt SRAM_REF BL BLB WL VDD GND
+XM1 Q QB GND GND sky130_fd_pr__nfet_01v8 W=0.84 L=0.15
+XM2 QB Q GND GND sky130_fd_pr__nfet_01v8 W=0.84 L=0.15
+XM3 BL WL Q GND sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+XM4 BLB WL QB GND sky130_fd_pr__nfet_01v8 W=0.42 L=0.15
+XM5 Q QB VDD VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+XM6 QB Q VDD VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15
+.ends SRAM_REF

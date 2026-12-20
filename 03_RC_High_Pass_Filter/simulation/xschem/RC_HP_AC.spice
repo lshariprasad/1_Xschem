@@ -1,0 +1,15 @@
+** sch_path: /RC_HP_AC.sch
+**.subckt RC_HP_AC
+C3 vin vout 1p
+R3 vout 0 1k
+V3 vin 0 DC 0 AC 1
+**** begin user architecture code
+
+
+.ac dec 100 1meg 10gig
+.save all
+
+
+**** end user architecture code
+**.ends
+.end

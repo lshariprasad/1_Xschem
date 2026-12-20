@@ -1,0 +1,9 @@
+** sch_path: /mnt/e/VLSI/projects/cmos_inverter
+**.subckt cmos_inverter
+M1 net2 net1 VDD VDD pmos w=5u l=0.18u
+M2 net2 net1 0 0 nmos w=5u l=0.18u
+V1 net1 net3 3
+V2 net2 net4 3
+**.ends
+.GLOBAL VDD
+.end

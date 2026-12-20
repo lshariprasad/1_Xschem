@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Waveform lab · Hari Prasad L S</title><style>*{box-sizing:border-box}body{margin:auto;background:#080f1c;color:#eff7ff;font:16px/1.5 system-ui;max-width:1160px;padding:0 4% 6%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #29384b}a{color:#60e1d8;text-decoration:none}a:hover{text-decoration:underline}small,header,strong{font:600 13px monospace;letter-spacing:1px;color:#60e1d8}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:32px 0 14px}p{color:#adc0d5;max-width:780px}select,button,.panel,article{background:#101e31;border:1px solid #30445b;border-radius:12px;color:inherit;padding:12px;font:inherit}select,button{cursor:pointer;padding:8px 12px}button:hover,article:hover{border-color:#5cdad0}svg{width:100%;display:block;touch-action:pan-y}input{accent-color:#57dbce;vertical-align:middle;max-width:120px}label{font-size:14px}nav{margin:24px 0 14px}.panel{padding:2%}output{font:14px monospace;color:#a5d4ff;display:block;min-height:24px;margin:12px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;margin-top:32px}article{padding:22px;height:100%}h2{color:white;margin:8px 0;font-size:22px}img{width:100%}article p{font-size:14px}main a:hover{text-decoration:none}#params{margin-bottom:14px}footer{margin-top:24px} @media(max-width:600px){.panel{overflow:auto}svg{min-width:560px}header{font-size:11px}}
+</style><body><header><a href="../../index.html">← WAVEFORM LAB</a><a href="https://github.com/lshariprasad/1_Xschem/tree/main/01_RC_Transient_Analysis">Project files ↗</a></header><h1>RC transient response</h1><p>What happens when a pulse ends before a capacitor finishes charging?</p>
+<nav><select id="run" aria-label="Analysis"></select><label>Zoom <input id="zoom" type="range" min="1" max="16" value="1"></label><label>Position <input id="pos" type="range" value="50"></label><button id="reset">Reset</button></nav><div class="row" id="params"></div>
+<div class="panel"><small id="source"></small><output id="probe"></output><svg xmlns="http://www.w3.org/2000/svg" id="graph" viewBox="0 0 960 408" role="img" aria-label="RC transient response"></svg><div id="legend" class="row"></div></div>
+<p>Move over the plot to inspect samples. Zoom and shift the window for detail. Long traces are reduced for display.</p><footer><a href="../../index.html">All experiments</a> · <a href="../simulation/xschem/RC.spice" download>Download netlist</a></footer>
+<script>const id=1;const runs=[{"name":"Pulse response","key":"RC","x":"Time (ns)","y":"Voltage (V)","a":[0.0,0.001,0.002,0.004,0.008,0.016,0.032,0.064,0.128,0.228,0.328,0.414,0.5,0.51,0.53,0.565,0.6,0.6047075,0.6141224,0.6329523,0.6706121,0.7459317,0.8459317,0.9459317,1.045932,1.145932,1.245932,1.345932,1.445932,1.522966,1.6,1.61,1.63,1.665,1.7,1.707,1.721,1.749,1.805,1.905,2.005,2.105,2.205,2.305,2.405,2.5,2.51,2.53,2.565,2.6,2.607,2.621,2.649,2.705,2.805,2.905,3.005,3.105,3.205,3.305,3.405,3.505,3.6,3.61,3.63,3.665,3.7,3.707,3.721,3.749,3.805,3.905,4.005,4.105,4.205,4.305,4.405,4.5,4.51,4.53,4.565,4.6,4.607,4.621,4.649,4.705,4.805,4.905,5.005,5.105,5.205,5.305,5.405,5.505,5.6,5.61,5.63,5.665,5.7,5.707,5.721,5.749,5.805,5.905,6.005,6.105,6.205,6.305,6.405,6.5,6.51,6.53,6.565,6.6,6.607,6.621,6.649,6.705,6.805,6.905,7.005,7.105,7.205,7.305,7.405,7.505,7.6,7.61,7.63,7.665,7.7,7.707,7.721,7.749,7.805,7.905,8.005,8.105,8.205,8.305,8.405,8.5,8.51,8.53,8.565,8.6,8.607,8.621,8.649,8.705,8.805,8.905,9.005,9.105,9.205,9.305,9.405,9.505,9.6,9.61,9.63,9.665,9.7,9.707,9.721,9.749,9.805,9.905,10.0],"b":{"VIN":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7,0.35,1.44329e-15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7,0.35,1.44329e-15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7,0.35,1.44329e-15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.3,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7,0.35,1.44329e-15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.654361e-14,0.1,0.3,0.65,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,0.7,0.35,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"VOUT":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.000990099,0.004930889,0.02110034,0.04875291,0.0532099,0.06208211,0.07957828,0.1136005,0.1779407,0.2562321,0.3270671,0.391156,0.4491411,0.5016039,0.5490702,0.5920159,0.6222789,0.6502972,0.6527695,0.6556849,0.6511896,0.6348096,0.6303969,0.6216327,0.6044673,0.5715391,0.5171068,0.4678585,0.4233006,0.3829862,0.3465114,0.3135103,0.2850774,0.2832449,0.2815965,0.2882492,0.3067124,0.3115316,0.3211032,0.3398499,0.3758113,0.4352579,0.4890428,0.5377054,0.5817335,0.6215684,0.6576095,0.6902181,0.7197212,0.7451402,0.7466735,0.7477295,0.740068,0.7206308,0.7156214,0.7056724,0.6861864,0.6488066,0.5870155,0.5311092,0.4805274,0.4347629,0.3933569,0.3558943,0.3236175,0.3214035,0.3189995,0.3243656,0.3415864,0.3461633,0.3552533,0.373057,0.4072095,0.4636658,0.5147452,0.56096,0.6027733,0.6406044,0.6748326,0.7058009,0.7338199,0.7579603,0.7593666,0.7601713,0.7520818,0.7322313,0.7271414,0.7170321,0.6972324,0.6592509,0.5964651,0.5396589,0.4882628,0.4417616,0.3996891,0.3616234,0.328827,0.3265614,0.3240553,0.3292475,0.3463004,0.3508445,0.3598695,0.3775457,0.4114537,0.4675057,0.5182194,0.5641033,0.6056173,0.6431775,0.6771606,0.7079072,0.7357256,0.7596932,0.7610824,0.761853,0.7537057,0.7337994,0.7286985,0.7185677,0.6987255,0.6606627,0.5977424,0.5408146,0.4893084,0.4427076,0.400545,0.3623978,0.3295312,0.3272586,0.3247387,0.3299074,0.3469376,0.3514772,0.3604934,0.3781524,0.4120274,0.4680248,0.5186891,0.5645282,0.6060017,0.6435254,0.6774753,0.708192,0.7359832,0.7599274,0.7613143,0.7620804,0.7539253,0.7340114,0.728909,0.7187752,0.6989274,0.6608535,0.5979151,0.5436889]}}];const $=s=>document.querySelector('#'+s),colors=['#61e8d2','#ffb867','#98abff','#f48abb','#d9f27c']
+let current,hidden=new Set(),extra=[],cursor
+runs.forEach((r,i)=>$('run').add(new Option(r.name,i)))
+if(id<=4)$('run').add(new Option('Adjust model','model'))
+function model(){
+ const [R,C,V]=extra.map(e=>+e.value),a=[],b={}
+ let x='Time (ns)',y='Voltage (V)',info=''
+ if(id===4){
+ x='Diode bias (V)';y='Current (mA)';b.ID=[]
+ for(let j=0;j<=450;j++){
+ let v=j*.002,lo=0,hi=1
+ for(let k=0;k<60;k++){let i=(lo+hi)/2;if(i*R+C*.025865*Math.log1p(i/1e-14)>v)hi=i;else lo=i}
+ a.push(v);b.ID.push(lo*1000)}
+ info='Calculated forward sweep • fixed IS = 10 fA at 27 °C'
+ }else{
+ let tau=R*C,fc=1000/(2*Math.PI*tau)
+ info='Calculated • τ = '+tau.toFixed(3)+' ns • cutoff = '+fc.toFixed(2)+' MHz'
+ if(id===1){
+ b.VIN=[];b.VOUT=[];let out=0,prev=0
+ for(let j=0;j<=2000;j++){
+ let t=j/200,p=(t-.5)%2,u=p<0?0:V*Math.max(0,Math.min(1,p*10,(1.2-p)*10))
+ if(j)out=u+(out-prev)*Math.exp(-.005/tau)-(u-prev)*tau/.005*(-Math.expm1(-.005/tau))
+ a.push(t);b.VIN.push(u);b.VOUT.push(out);prev=u}
+ }else{x='Frequency (MHz)';y='Gain (dB)';b.Gain=[]
+ for(let j=0;j<=400;j++){let f=10**(j/100),q=f/fc;a.push(f);b.Gain.push(20*Math.log10((id===2?1:q)/Math.hypot(1,q)))}}}
+ return {a,b,x,y,info}
+}
+function setup(){
+ hidden.clear();$('zoom').value=1;$('pos').value=50;$('params').replaceChildren();extra=[]
+ if($('run').value==='model'){
+ const spec=id===4?[['Rs (Ω)',1,50,1,10],['Ideality',1,2,.05,1]]:[['R (kΩ)',.1,10,.1,1],['C (pF)',.1,10,.1,1],...(id===1?[['Pulse (V)',.1,2,.1,1]]:[])]
+ for(let [name,min,max,step,value] of spec){
+ let l=document.createElement('label'),e=document.createElement('input'),s=document.createElement('span')
+ Object.assign(e,{type:'range',min,max,step,value});l.append(name+' ',e,s);s.textContent=value;e.oninput=()=>{s.textContent=e.value;draw()};$('params').append(l);extra.push(e)}}
+ draw()
+}
+function draw(){
+ const r=current=$('run').value==='model'?model():runs[+$('run').value],{a,b,x,y}=r
+ $('source').textContent=r.info||'Saved ngspice simulation • '+(r.name==='Corners'?'NMOS_CORNER_*.raw':r.key+'.raw')
+ const log=x.startsWith('Freq'),tr=v=>log?Math.log10(v):v,span=(tr(a.at(-1))-tr(a[0]))/+$('zoom').value,left=tr(a[0])+(tr(a.at(-1))-tr(a[0])-span)*$('pos').value/100
+ const X=v=>90+830*(tr(v)-left)/span,keys=Object.keys(b),values=keys.filter(k=>!hidden.has(k)).flatMap(k=>b[k].filter((v,i)=>X(a[i])>=89&&X(a[i])<=921))
+ let lo=Math.min(...values),hi=Math.max(...values),pad=(hi-lo||1)*.08;lo-=pad;hi+=pad
+ const Y=v=>330-272*(v-lo)/(hi-lo),fmt=v=>Number(v.toPrecision(4)),txt=(u,v,t,anchor='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'" font-family="monospace" font-size="15" fill="#aac3d9">'+t+'</text>'
+ let html='<rect width="960" height="408" rx="12" fill="#0c1829"/><defs><clipPath id="window"><rect x="90" y="58" width="830" height="272"/></clipPath></defs>'+txt(20,31,y,'start')+txt(505,392,x+(log?' · log scale':''))
+ for(let i=0;i<=4;i++){let u=90+207.5*i,v=330-68*i,t=left+i*span/4
+ html+='<path d="M'+u+' 58V330 M90 '+v+'H920" stroke="#283d55"/>'+txt(u,355,fmt(log?10**t:t))+txt(79,v+5,fmt(lo+(hi-lo)*i/4),'end')}
+ $('legend').replaceChildren()
+ keys.forEach((k,j)=>{
+ let l=document.createElement('label'),e=document.createElement('input');e.type='checkbox';e.checked=!hidden.has(k);l.style.color=colors[j];l.append(e,' '+k);$('legend').append(l)
+ e.onchange=()=>{if(e.checked)hidden.delete(k);else if(hidden.size<keys.length-1)hidden.add(k);draw()}
+ if(hidden.has(k))return
+ html+=txt(902-j*116,31,k,'end').replace('#aac3d9',colors[j])+'<polyline clip-path="url(#window)" fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+b[k].map((v,i)=>X(a[i]).toFixed(2)+','+Y(v).toFixed(2)).join(' ')+'"/>'
+ })
+ const svg=$('graph');svg.innerHTML=html+'<path id="cursor" stroke="#fff" stroke-dasharray="4 4" opacity=".65"/>'
+ cursor=u=>{let j=0;for(let i=1;i<a.length;i++)if(Math.abs(X(a[i])-u)<Math.abs(X(a[j])-u))j=i
+ $('cursor').setAttribute('d','M'+X(a[j])+' 58V330');$('probe').textContent=x+' '+fmt(a[j])+'  |  '+keys.filter(k=>!hidden.has(k)).map(k=>k+' '+fmt(b[k][j])).join(' · ')}
+ svg.onpointermove=e=>cursor(Math.max(90,Math.min(920,(e.clientX-svg.getBoundingClientRect().left)*960/svg.getBoundingClientRect().width)))
+ $('pos').disabled=+$('zoom').value===1;cursor(505)
+}
+$('run').onchange=setup;$('reset').onclick=setup;$('zoom').oninput=$('pos').oninput=draw;setup()
+</script></body></html>

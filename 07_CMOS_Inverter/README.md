@@ -6,7 +6,9 @@
 
 [Open interactive waveforms ↗](https://lshariprasad.github.io/1_Xschem/07_CMOS_Inverter/interactive/index.html) · [Netlist](simulation/xschem/CMOS_INVERTER_V2.spice) · [Original results](results/)
 
-![Saved ngspice waveform for CMOS inverter](images/waveform.svg)
+[![Transient response with a 2 µm PMOS. The blue input is offset by +2.2 V for display](images/inverter-transient.png)](images/inverter-transient.png)
+
+*Transient response with a 2 µm PMOS. The blue input is offset by +2.2 V for display*
 
 ## Circuit and results
 
@@ -23,6 +25,14 @@ Compare **Wp 1 µm** and **Wp 2 µm** near the first falling input edge at 6.15 
 
 Offline, open `interactive/index.html` in a browser. Zoom in, move the window and point at a trace for readings. The viewer samples long records for display. Use the original RAW files for precision measurements.
 
+## Screenshot gallery
+
+Select an image to open the original PNG.
+
+[![DC transfer curve and input reference line](images/transfer.png)](images/transfer.png)
+
+*DC transfer curve and input reference line*
+
 ## Schematics
 
 [CMOS_INVERTER_TRAN.sch](schematic/CMOS_INVERTER_TRAN.sch) · [CMOS_INVERTER_TRAN_WP2.sch](schematic/CMOS_INVERTER_TRAN_WP2.sch) · [CMOS_INVERTER_V2.sch](schematic/CMOS_INVERTER_V2.sch) · [cmos_inverter.sch](schematic/cmos_inverter.sch)
@@ -35,4 +45,4 @@ From this project directory, review [setup and paths](../README.md#running-the-c
 ngspice -i simulation/xschem/CMOS_INVERTER_V2.spice
 ```
 
-For another bench, select its corresponding netlist under `simulation/`. Add your own screenshots to `images/` and reference them with Markdown, for example `![Schematic](images/schematic.png)`.
+For another bench, select its corresponding netlist under `simulation/`.

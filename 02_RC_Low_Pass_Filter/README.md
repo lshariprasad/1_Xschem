@@ -6,7 +6,9 @@
 
 [Open interactive waveforms ↗](https://lshariprasad.github.io/1_Xschem/02_RC_Low_Pass_Filter/interactive/index.html) · [Netlist](simulation/xschem/RC_AC.spice) · [Original results](results/)
 
-![Saved ngspice waveform for RC low-pass filter](images/waveform.svg)
+[![Low-pass phase and gain with the RC network](images/low-pass.png)](images/low-pass.png)
+
+*Low-pass phase and gain with the RC network*
 
 ## Circuit and results
 
@@ -17,6 +19,18 @@ A 1 kΩ series resistor and a 1 pF shunt capacitor set fc = 1/(2πRC) ≈ 159.15
 Compare **Gain** and **Phase**, then choose **Adjust model**. Doubling C halves the corner frequency. The gain model uses |H| = 1/√(1 + (f/fc)²).
 
 Offline, open `interactive/index.html` in a browser. Zoom in, move the window and point at a trace for readings. The viewer samples long records for display. Use the original RAW files for precision measurements.
+
+## Screenshot gallery
+
+Select an image to open the original PNG.
+
+[![Gain versus frequency](images/gain.png)](images/gain.png)
+
+*Gain versus frequency*
+
+[![Phase versus frequency](images/phase.png)](images/phase.png)
+
+*Phase versus frequency*
 
 ## Schematics
 
@@ -30,4 +44,4 @@ From this project directory, review [setup and paths](../README.md#running-the-c
 ngspice -b -r RC_AC.raw simulation/xschem/RC_AC.spice
 ```
 
-For another bench, select its corresponding netlist under `simulation/`. Add your own screenshots to `images/` and reference them with Markdown, for example `![Schematic](images/schematic.png)`.
+For another bench, select its corresponding netlist under `simulation/`.

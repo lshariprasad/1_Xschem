@@ -6,7 +6,9 @@
 
 [Open interactive waveforms ↗](https://lshariprasad.github.io/1_Xschem/04_Diode_Characterization/interactive/index.html) · [Netlist](simulation/xschem/DIODE_DC.spice) · [Original results](results/)
 
-![Saved ngspice waveform for Diode I–V curve](images/waveform.svg)
+[![Diode current sweep and DTEST circuit](images/diode-dc.png)](images/diode-dc.png)
+
+*Diode current sweep and DTEST circuit*
 
 ## Circuit and results
 
@@ -17,6 +19,18 @@ The 27 °C sweep covers −1 to +0.9 V in 1 mV steps. Current is −I(V1). The s
 Select **Reverse leakage** to see the pA scale. **Adjust model** solves V = nVT ln(1 + I/IS) + IRs for forward current with IS = 10 fA. The saved reverse current includes simulator conductance.
 
 Offline, open `interactive/index.html` in a browser. Zoom in, move the window and point at a trace for readings. The viewer samples long records for display. Use the original RAW files for precision measurements.
+
+## Screenshot gallery
+
+Select an image to open the original PNG.
+
+[![Diode current in mA versus bias](images/iv-curve.png)](images/iv-curve.png)
+
+*Diode current in mA versus bias*
+
+[![DTEST model and DC sweep settings](images/model.png)](images/model.png)
+
+*DTEST model and DC sweep settings*
 
 ## Schematics
 
@@ -30,4 +44,4 @@ From this project directory, review [setup and paths](../README.md#running-the-c
 ngspice -b -r DIODE_DC.raw simulation/xschem/DIODE_DC.spice
 ```
 
-For another bench, select its corresponding netlist under `simulation/`. Add your own screenshots to `images/` and reference them with Markdown, for example `![Schematic](images/schematic.png)`.
+For another bench, select its corresponding netlist under `simulation/`.

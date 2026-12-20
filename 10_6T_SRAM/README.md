@@ -6,7 +6,9 @@
 
 [Open interactive waveforms ↗](https://lshariprasad.github.io/1_Xschem/10_6T_SRAM/interactive/index.html) · [Netlist](simulation/xschem/6T_SRAM_TB.spice) · [Original results](results/)
 
-![Saved ngspice waveform for 6T SRAM cell](images/waveform.svg)
+[![Six-transistor SRAM cell and write stimulus](images/sram-cell.png)](images/sram-cell.png)
+
+*Six-transistor SRAM cell and write stimulus*
 
 ## Circuit and results
 
@@ -17,6 +19,18 @@ The 1.8 V cell uses 0.84 µm pull-downs, 0.56 µm access devices and 0.42 µm pu
 Compare **Write • cell** with **Write • bitlines**, then examine the read bench. The advanced folder includes sizing, PVT, noise-margin and post-layout decks. Their presence alone does not establish stability or sign-off.
 
 Offline, open `interactive/index.html` in a browser. Zoom in, move the window and point at a trace for readings. The viewer samples long records for display. Use the original RAW files for precision measurements.
+
+## Screenshot gallery
+
+Select an image to open the original PNG.
+
+[![Read testbench and simulation commands](images/read-bench.png)](images/read-bench.png)
+
+*Read testbench and simulation commands*
+
+[![Bitline voltage difference in the read simulation](images/read-difference.png)](images/read-difference.png)
+
+*Bitline voltage difference in the read simulation*
 
 ## Schematics
 
@@ -30,4 +44,4 @@ From this project directory, review [setup and paths](../README.md#running-the-c
 ngspice -i simulation/xschem/6T_SRAM_TB.spice
 ```
 
-For another bench, select its corresponding netlist under `simulation/`. Add your own screenshots to `images/` and reference them with Markdown, for example `![Schematic](images/schematic.png)`.
+For another bench, select its corresponding netlist under `simulation/`.

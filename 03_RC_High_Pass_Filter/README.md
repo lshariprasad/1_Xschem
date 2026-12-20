@@ -6,7 +6,9 @@
 
 [Open interactive waveforms ↗](https://lshariprasad.github.io/1_Xschem/03_RC_High_Pass_Filter/interactive/index.html) · [Netlist](simulation/xschem/RC_HP_AC.spice) · [Original results](results/)
 
-![Saved ngspice waveform for RC high-pass filter](images/waveform.svg)
+[![High-pass phase and gain with the RC network](images/high-pass.png)](images/high-pass.png)
+
+*High-pass phase and gain with the RC network*
 
 ## Circuit and results
 
@@ -17,6 +19,14 @@ The 1 pF series capacitor and 1 kΩ shunt resistor have the same 159.155 MHz cor
 Compare **Pulse response** from RC_HP_TRAN with the 1 MHz–10 GHz AC sweep. **Adjust model** plots |H| = (f/fc)/√(1 + (f/fc)²).
 
 Offline, open `interactive/index.html` in a browser. Zoom in, move the window and point at a trace for readings. The viewer samples long records for display. Use the original RAW files for precision measurements.
+
+## Screenshot gallery
+
+Select an image to open the original PNG.
+
+[![Positive and negative output pulses at the input edges](images/pulse-response.png)](images/pulse-response.png)
+
+*Positive and negative output pulses at the input edges*
 
 ## Schematics
 
@@ -30,4 +40,4 @@ From this project directory, review [setup and paths](../README.md#running-the-c
 ngspice -b -r RC_HP_AC.raw simulation/xschem/RC_HP_AC.spice
 ```
 
-For another bench, select its corresponding netlist under `simulation/`. Add your own screenshots to `images/` and reference them with Markdown, for example `![Schematic](images/schematic.png)`.
+For another bench, select its corresponding netlist under `simulation/`.

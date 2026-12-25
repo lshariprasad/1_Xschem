@@ -1,0 +1,17 @@
+** sch_path: /DIODE_DC.sch
+**.subckt DIODE_DC
+D1 vd GND DTEST area=1
+V1 vd GND DC 0
+**** begin user architecture code
+
+
+.model DTEST D(IS=1e-14 N=1 RS=10)
+.dc V1 -1 0.9 0.001
+.temp 27
+.save all
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end

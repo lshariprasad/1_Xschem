@@ -1,0 +1,36 @@
+** sch_path: /mnt/e/VLSI/projects/CMOS_INVERTER.sch
+**.subckt CMOS_INVERTER
+XM1 vout vin VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XM2 vout vin 0 0 sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+V1 vin 0 PULSE(0 1.8 1n 100p 100p 5n 10n)
+V2 VDD 0 1.8
+C1 vout 0 10f
+**** begin user architecture code
+
+
+.control
+set filetype=binary
+tran 5p 25n 0 5p
+
+meas tran tphl TRIG v(vin) VAL=0.9 RISE=1 TARG v(vout) VAL=0.9 FALL=1
+meas tran tplh TRIG v(vin) VAL=0.9 FALL=1 TARG v(vout) VAL=0.9 RISE=1
+meas tran trise TRIG v(vout) VAL=0.18 RISE=1 TARG v(vout) VAL=1.62 RISE=1
+meas tran tfall TRIG v(vout) VAL=1.62 FALL=1 TARG v(vout) VAL=0.18 FALL=1
+
+let tpd = (tphl + tplh)/2
+let psupply = -v(vdd)*i(V2)
+meas tran pavg AVG psupply FROM=11n TO=21n
+
+print tpd pavg
+
+write /mnt/e/VLSI/projects/CMOS_INVERTER_TRAN_WP2.raw v(vin) v(vout) psupply
+.endc
+
+
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+**** end user architecture code
+**.ends
+.GLOBAL VDD
+.end

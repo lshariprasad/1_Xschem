@@ -1,0 +1,16 @@
+** sch_path: /RC.sch
+**.subckt RC
+R1 vin vout 1k
+C1 vout GND 1p
+V1 vin GND PULSE(0 1 0.5n 100p 100p 1n 2n)
+**** begin user architecture code
+
+
+.tran 100p 10n
+.save all
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end

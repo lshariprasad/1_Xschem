@@ -1,0 +1,16 @@
+** sch_path: /Project 01 — Low-Power 6T SRAM Celluntitled.sch
+**.subckt Project 01 — Low-Power 6T SRAM Celluntitled
+XM1 net1 net2 net3 net4 sky130_fd_pr__nfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XM2 net5 net6 net7 net8 sky130_fd_pr__nfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XM3 net9 net10 net11 net12 sky130_fd_pr__nfet_01v8 L=0.15 W=0.56 nf=1 ad=0.1624 as=0.1624 pd=1.7 ps=1.7 nrd=0.517857142857143
++ nrs=0.517857142857143 sa=0 sb=0 sd=0 mult=1
+XM4 net13 net14 net15 net16 sky130_fd_pr__nfet_01v8 L=0.15 W=0.56 nf=1 ad=0.1624 as=0.1624 pd=1.7 ps=1.7 nrd=0.517857142857143
++ nrs=0.517857142857143 sa=0 sb=0 sd=0 mult=1
+XM5 net17 net18 net19 net20 sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XM6 net21 net22 net23 net24 sky130_fd_pr__pfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+**.ends
+.end

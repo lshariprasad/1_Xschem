@@ -1,0 +1,8 @@
+metric,value,unit
+frequency,1.008755e9,Hz
+period,9.913205e-10,s
+stage_delay,9.913205e-11,s
+average_power,2.173725e-4,W
+rise_time,1.505628e-10,s
+fall_time,1.134033e-10,s
+duty_cycle,49.66451,percent

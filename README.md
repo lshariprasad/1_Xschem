@@ -1,9 +1,9 @@
 # Xschem waveform lab
-**Hari Prasad L S** · 10 projects · 15 schematics · ngspice & SKY130
+**Hari Prasad L S** · 11 projects · 16 schematics · ngspice & SKY130
 
 [Open the interactive lab](https://lshariprasad.github.io/1_Xschem/) · [Download ZIP](https://github.com/lshariprasad/1_Xschem/archive/refs/heads/main.zip)
 
-For offline use, extract the ZIP and open **index.html**. The interactive viewer covers seven projects. Projects 06 and 08 have screenshot galleries below. Live links require GitHub Pages on main at the repository root.
+For offline use, extract the ZIP and open **index.html**. The interactive viewer covers seven projects. Projects 06, 08 and 09 have screenshot galleries below. Live links require GitHub Pages on main at the repository root.
 
 | Screenshot | Experiment | Design question | Waveforms |
 |---|---|---|---|
@@ -16,9 +16,10 @@ For offline use, extract the ZIP and open **index.html**. The interactive viewer
 | [<img src="07_CMOS_Inverter/images/inverter-transient.png" width="185" alt="Transient response with a 2 µm PMOS. The blue input is offset by +2.2 V for display">](07_CMOS_Inverter/images/inverter-transient.png) | [07 · CMOS inverter](07_CMOS_Inverter/) | Can a wider PMOS speed up the rising edge without slowing the falling edge? | [Explore ↗](https://lshariprasad.github.io/1_Xschem/07_CMOS_Inverter/interactive/index.html) |
 | [<img src="08_CMOS_Logic_Gates/NAND/images/105214.png" width="185" alt="08A · Two-input CMOS NAND schematic and results">](08_CMOS_Logic_Gates/NAND/) | [08A · Two-input CMOS NAND](08_CMOS_Logic_Gates/NAND/) | When does the output go low? | [Waveform](08_CMOS_Logic_Gates/NAND/images/105208.png) |
 | [<img src="08_CMOS_Logic_Gates/NOR/images/dashboard.webp" width="185" alt="CMOS NOR dashboard">](08_CMOS_Logic_Gates/NOR/) | [08B · Two-input CMOS NOR](08_CMOS_Logic_Gates/NOR/) | Why does the output rise more slowly than it falls? | [Waveforms](08_CMOS_Logic_Gates/NOR/#original-xschem-captures) |
+| [<img src="09_CMOS_Ring_Oscillator/images/Screenshot%202026-12-25%20091346.png" width="185" alt="Five-stage CMOS ring oscillator waveform">](09_CMOS_Ring_Oscillator/images/Screenshot%202026-12-25%20091346.png) | [09 · 5-stage CMOS ring oscillator](09_CMOS_Ring_Oscillator/) | How does inverter propagation delay determine oscillation frequency? | [Waveforms](09_CMOS_Ring_Oscillator/#original-xschem-captures) |
 | [<img src="10_6T_SRAM/images/sram-cell.png" width="185" alt="Six-transistor SRAM cell and write stimulus">](10_6T_SRAM/images/sram-cell.png) | [10 · 6T SRAM cell](10_6T_SRAM/) | What keeps a bit stable when the bitlines reverse? | [Explore ↗](https://lshariprasad.github.io/1_Xschem/10_6T_SRAM/interactive/index.html) |
 
-Experiment numbers follow my study sequence. 09 is reserved for future work.
+Experiment numbers follow my study sequence.
 
 ## Reading the plots
 

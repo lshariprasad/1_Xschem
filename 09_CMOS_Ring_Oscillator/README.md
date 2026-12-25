@@ -23,4 +23,36 @@ Schematic-level transient simulation using Xschem and ngspice. Five CMOS inverte
 The frequency is calculated as 1/T and the average stage delay as T/(2N), with N=5. The reported results are schematic-level, not silicon measurements or post-layout verification.
 
 ## Reproduction
-The supplied SPICE deck is reconstructed from screenshots, not the original exported netlist, and has not been rerun here. Adjust the PDK library path as needed and run `ngspice -b CMOS_RING_OSCILLATOR.spice` from the simulation directory. Original Xschem schematic, raw waveform and screenshot files are not included in this commit.
+
+The original Xschem schematic, exported SPICE netlist and RAW simulation data are included. Configure the local SKY130A symbol library and adjust absolute paths before opening or rerunning the circuit. Run `ngspice -b CMOS_RING_OSCILLATOR.spice` from the simulation directory. The saved simulation has not been independently rerun here.
+
+- [Xschem schematic](CMOS_RING_OSCILLATOR.sch)
+- [SPICE netlist](simulation/CMOS_RING_OSCILLATOR.spice)
+- [RAW waveform data](results/CMOS_RING_OSCILLATOR.raw)
+- [Performance metrics](results/performance_metrics.csv)
+
+## Original Xschem captures
+
+### Original schematic
+
+![Original schematic](images/Screenshot%202026-12-25%20091337.png)
+
+### Oscillation waveform
+
+![Oscillation waveform](images/Screenshot%202026-12-25%20091346.png)
+
+### Simulation control
+
+![Simulation control](images/Screenshot%202026-12-25%20091401.png)
+
+### Model library
+
+![Model library](images/Screenshot%202026-12-25%20091409.png)
+
+### Simulation progress
+
+![Simulation progress](images/Screenshot%202026-12-25%20091421.png)
+
+### Measured results
+
+![Measured results](images/Screenshot%202026-12-25%20091441.png)
